@@ -1,0 +1,151 @@
+{
+  "_comment": "Atlassian Document Format (ADF) Template for JIRA Cloud - 3Cs Format",
+  "_usage": "Use --from-json flag with acli: acli jira workitem create --from-json ticket.json",
+
+  "project": "PROJECT_KEY",
+  "type": "Task",
+  "summary": "Ticket summary goes here",
+  "parent": "EPIC-123",
+  "labelsToAdd": ["label1", "label2"],
+
+  "description": {
+    "type": "doc",
+    "version": 1,
+    "content": [
+      {
+        "_comment": "Context Section - H2 Heading",
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "Context" }]
+      },
+      {
+        "_comment": "Context paragraph",
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Why this task exists. Background, motivation, and relevant links." }
+        ]
+      },
+      {
+        "_comment": "Link example",
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Related ticket: " },
+          {
+            "type": "text",
+            "text": "PROJ-123",
+            "marks": [{
+              "type": "link",
+              "attrs": { "href": "https://your-domain.atlassian.net/browse/PROJ-123" }
+            }]
+          }
+        ]
+      },
+      {
+        "_comment": "Contract Section - H2 Heading",
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "Contract" }]
+      },
+      {
+        "_comment": "Bold sub-heading",
+        "type": "paragraph",
+        "content": [{ "type": "text", "text": "Deliverables:", "marks": [{ "type": "strong" }] }]
+      },
+      {
+        "_comment": "Bullet list",
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [{
+              "type": "paragraph",
+              "content": [{ "type": "text", "text": "First deliverable item" }]
+            }]
+          },
+          {
+            "type": "listItem",
+            "content": [{
+              "type": "paragraph",
+              "content": [
+                { "type": "text", "text": "Item with " },
+                { "type": "text", "text": "inline code", "marks": [{ "type": "code" }] },
+                { "type": "text", "text": " formatting" }
+              ]
+            }]
+          },
+          {
+            "_comment": "Nested list example",
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [{ "type": "text", "text": "Item with nested list:" }]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  { "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Nested item 1" }] }] },
+                  { "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Nested item 2" }] }] }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "text", "text": "Technical Approach:", "marks": [{ "type": "strong" }] }]
+      },
+      {
+        "_comment": "Code block example",
+        "type": "codeBlock",
+        "attrs": { "language": "typescript" },
+        "content": [{ "type": "text", "text": "// Sample code\nconst example = 'code block';" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [{ "type": "text", "text": "Out of Scope:", "marks": [{ "type": "strong" }] }]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          { "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Explicit boundary 1" }] }] },
+          { "type": "listItem", "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "Explicit boundary 2" }] }] }
+        ]
+      },
+      {
+        "_comment": "Confirmation Section - H2 Heading",
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "Confirmation" }]
+      },
+      {
+        "_comment": "Task list (checkboxes) - use taskList and taskItem",
+        "type": "taskList",
+        "attrs": { "localId": "confirmation-checklist" },
+        "content": [
+          {
+            "type": "taskItem",
+            "attrs": { "localId": "task-1", "state": "TODO" },
+            "content": [{ "type": "text", "text": "First acceptance criterion" }]
+          },
+          {
+            "type": "taskItem",
+            "attrs": { "localId": "task-2", "state": "TODO" },
+            "content": [{ "type": "text", "text": "Second acceptance criterion" }]
+          },
+          {
+            "type": "taskItem",
+            "attrs": { "localId": "task-3", "state": "TODO" },
+            "content": [{ "type": "text", "text": "Code reviewed and approved" }]
+          },
+          {
+            "type": "taskItem",
+            "attrs": { "localId": "task-4", "state": "TODO" },
+            "content": [{ "type": "text", "text": "Unit tests written/updated" }]
+          }
+        ]
+      }
+    ]
+  }
+}
